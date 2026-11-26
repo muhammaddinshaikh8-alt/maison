@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #faf8f4;
+  --color-cream: #f2ede5;
+  --color-charcoal: #252321;
+  --color-taupe: #81786f;
+  --color-champagne: #c4ad91;
+  --color-beige: #e9e2d9;
+  --color-espresso: #302820;
+  --color-espresso-soft: #4a3f34;
+  --color-danger: #a4473c;
+  --color-success: #5b7a5e;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-espresso);
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--color-espresso);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-luxe {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) { .container-luxe { padding-inline: 2.5rem; } }
+  @media (min-width: 1280px) { .container-luxe { padding-inline: 4rem; } }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-taupe);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0 2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid var(--color-espresso);
+    transition: background-color 0.4s var(--ease-luxe), color 0.4s var(--ease-luxe), border-color 0.4s var(--ease-luxe);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--color-espresso); color: var(--color-ivory); }
+  .btn-primary:hover:not(:disabled) { background: transparent; color: var(--color-espresso); }
+  .btn-outline { background: transparent; color: var(--color-espresso); }
+  .btn-outline:hover:not(:disabled) { background: var(--color-espresso); color: var(--color-ivory); }
+  .btn-light { background: var(--color-ivory); color: var(--color-espresso); border-color: var(--color-ivory); }
+  .btn-light:hover:not(:disabled) { background: transparent; color: var(--color-ivory); }
+
+  .input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 1rem;
+    background: transparent;
+    border: 1px solid var(--color-beige);
+    color: var(--color-charcoal);
+    transition: border-color 0.3s var(--ease-luxe);
+    border-radius: 0;
+  }
+  .input:focus { outline: none; border-color: var(--color-espresso); }
+  .input::placeholder { color: var(--color-taupe); opacity: 0.7; }
+  .label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-taupe);
+  }
+  .field-error { margin-top: 0.3rem; font-size: 0.78rem; color: var(--color-danger); }
+
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.5s var(--ease-luxe);
+  }
+  .link-underline:hover { background-size: 100% 1px; }
+
+  /* Admin surfaces */
+  .admin-card { background: #fff; border: 1px solid var(--color-beige); border-radius: 6px; }
+  .admin-th { text-align: left; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-taupe); font-weight: 500; padding: 0.8rem 1rem; }
+  .admin-td { padding: 0.85rem 1rem; border-top: 1px solid var(--color-beige); font-size: 0.875rem; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}

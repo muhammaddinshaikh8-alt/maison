@@ -1,0 +1,42 @@
+{
+  "name": "maison-luxury-footwear",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node scripts/seed.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "seed:demo": "node scripts/seed.mjs --demo"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@hookform/resolvers": "^7.0.6",
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^14.14.0",
+    "jose": "^6.2.17",
+    "lucide-react": "^1.73.0",
+    "mongoose": "^9.12.1",
+    "next": "^16.4.6",
+    "nodemailer": "^10.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
+    "recharts": "^3.10.1",
+    "sanitize-html": "^2.18.2",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "dotenv": "^18.0.10",
+    "mongodb-memory-server": "^11.3.0",
+    "postcss": "^8.5.33",
+    "tailwindcss": "^4.3.5"
+  }
+}
